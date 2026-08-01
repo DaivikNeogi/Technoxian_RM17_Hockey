@@ -26,7 +26,7 @@ int lmdpwm = 26;   // Left  motor PWM
 int lmddir = 25;   // Left  motor DIR
 
 // —————— PWM CONFIG ——————
-int freq     = 16000;
+int freq     = 8000;
 int res      = 8;
 int channelR = 0;
 int channelL = 1;
