@@ -85,6 +85,23 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
+### ⚙️ Comprehensive Motor Specifications & Operating Limits
+
+| Specification / Parameter | Drive System Motors (Shooter, Midfielder, Goalkeeper) | Shooting Mechanism Motor |
+| :--- | :--- | :--- |
+| **Motor Type** | High-Torque DC Geared Motors | 12V DC High-Speed/Kicker Motor |
+| **Nominal Rated Voltage** | 24V DC nominal | 12V DC nominal |
+| **System Power Rail** | 24V DC Main LiPo/Li-ion Battery Pack | 24V DC Main Power Rail (Firmware Duty-Capped) |
+| **Motor Driver Board** | Cytron MDD10A / SmartElex 15D Dual Channel | Cytron MDD10A (Channel 2) |
+| **PWM Switching Frequency** | **8 kHz** (Reduced from 16 kHz to suppress thermal spikes) | **8 kHz** |
+| **Cruising / Walk Mode PWM** | **43% – 55% PWM** (`baseSpeed` = 90 – 140 / 255) | N/A |
+| **Boost / Peak Duty Cycle** | **55% – 75% Max PWM** (`max_pwm` = 190 / 255 cap @ 24V) | **50% Max PWM** (Limits effective RMS voltage to ~12V) |
+| **ESP32 Firmware Control Pins**| `D5`/`D4` (Right), `D16`/`D17` (Left) [2-Motor] <br> `D5`/`D16`/`D18`/`D17` (Right), `D33`/`D26`/`D32`/`D25` (Left) [4-Motor] | `D25` (`SHOOT_DIR`), `D26` (`SHOOT_PWM`), `D27` (`LIMIT_SW`) |
+| **Robot Fleet Distribution** | 2x Motors (Shooter), 2x Motors (Chain-Drive Midfielder), 4x Motors (Goalkeeper) | 1x Motor (Shooter Bot Only) |
+
+---
+
+
 ### 🎮 Wireless Controller (Xbox + ESP Microcontroller) Conflict
 - **Problem**: Each bot used an onboard **ESP controller** paired with an **Xbox Wireless Controller**. During competition setup, powering on multiple bots simultaneously caused signal cross-talk, where Xbox controllers would inadvertently pair with the wrong bot. The team had to physically distance all other bots far away whenever connecting a controller.
 - **Future Action Item**: Implement explicit MAC address binding / unique device ID pairing routines in firmware so each ESP controller strictly accepts input from its dedicated Xbox controller.
