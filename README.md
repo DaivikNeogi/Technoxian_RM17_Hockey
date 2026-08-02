@@ -30,6 +30,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 #### 🟢 Positives
 - **Puck Control**: Main front plate features a center bend (V-shape design) that naturally captures and stabilizes the puck during motion.
 - **Accessibility & Aesthetics**: Aesthetically superior design with excellent accessibility to internal cavities and drive motors.
+- **Motor Setup**: Powered by **two 24V DC geared motors** for differential drive movement and **one 12V DC high-torque motor** for the active shooting mechanism.
 
 #### 🔴 Negatives & Limitations
 - **Shooting Mechanism**: The custom shooting mechanism added mechanical complexity without practical gain. Arena surface friction, puck weight, and grip constraints rendered active shooting ineffective during gameplay.
@@ -44,6 +45,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 #### 🟢 Positives
 - **Speed & Handling**: Chain drive provided exceptional speed, acceleration, and crisp handling on the arena floor.
 - **Weight Optimization**: Lightest hockey bot in the team's fleet.
+- **Motor Setup**: Driven by **two 12V DC geared motors** coupled to the wheels via chain transmission.
 
 #### 🔴 Negatives & Limitations
 - **Chain Slippage**: Lack of an active chain tensioning mechanism led to repeated chain disengagement from sprockets under high torque.
@@ -59,7 +61,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 ![4-Motor Goalkeeper](assets/images/image3.png)
 
 #### 🟢 Positives
-- **Reliability & Power**: The undisputed MVP of the hockey fleet. Powered by a direct 4-motor drive system.
+- **Reliability & Power**: The undisputed MVP of the hockey fleet. Powered by a direct 4-motor drive system utilizing **four 24V DC geared motors**.
 - **Material Efficiency**: Fabricated using **2.0 mm sheet metal** (vs. 2.5 mm steel on other bots), optimizing structural strength while keeping weight down.
 - **Match Impact**: Single-handedly carried defensive play throughout the tournament.
 
@@ -85,19 +87,32 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-### ⚙️ Comprehensive Motor Specifications & Operating Limits
+### ⚙️ Comprehensive Motor Specifications & Fleet Configuration
 
-| Specification / Parameter | Drive System Motors (Shooter, Midfielder, Goalkeeper) | Shooting Mechanism Motor |
-| :--- | :--- | :--- |
-| **Motor Type** | High-Torque DC Geared Motors | 12V DC High-Speed/Kicker Motor |
-| **Nominal Rated Voltage** | 24V DC nominal | 12V DC nominal |
-| **System Power Rail** | 24V DC Main LiPo/Li-ion Battery Pack | 24V DC Main Power Rail (Firmware Duty-Capped) |
-| **Motor Driver Board** | Cytron MDD10A / SmartElex 15D Dual Channel | Cytron MDD10A (Channel 2) |
-| **PWM Switching Frequency** | **8 kHz** (Reduced from 16 kHz to suppress thermal spikes) | **8 kHz** |
-| **Cruising / Walk Mode PWM** | **43% – 55% PWM** (`baseSpeed` = 90 – 140 / 255) | N/A |
-| **Boost / Peak Duty Cycle** | **55% – 75% Max PWM** (`max_pwm` = 190 / 255 cap @ 24V) | **50% Max PWM** (Limits effective RMS voltage to ~12V) |
-| **ESP32 Firmware Control Pins**| `D5`/`D4` (Right), `D16`/`D17` (Left) [2-Motor] <br> `D5`/`D16`/`D18`/`D17` (Right), `D33`/`D26`/`D32`/`D25` (Left) [4-Motor] | `D25` (`SHOOT_DIR`), `D26` (`SHOOT_PWM`), `D27` (`LIMIT_SW`) |
-| **Robot Fleet Distribution** | 2x Motors (Shooter), 2x Motors (Chain-Drive Midfielder), 4x Motors (Goalkeeper) | 1x Motor (Shooter Bot Only) |
+#### 🤖 Fleet Motor Allocation
+- **Bot 1 (Shooter Bot)**: **2x 24V DC Geared Motors** (Drive) + **1x 12V DC High-Torque Motor** (Shooting Mechanism).
+- **Bot 2 (Chain-Drive Midfielder)**: **2x 12V DC Geared Motors** (Chain Drive).
+- **Bot 3 (Goalkeeper Bot)**: **4x 24V DC Geared Motors** (Direct 4WD).
+
+#### 📊 Fleet Motor Specifications
+
+| Robot / System | Drive Motors Config | Nominal Drive Voltage | Auxiliary Actuator Motors | Operating Power Rail | Motor Driver Board |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Bot 1: Shooter Bot** | 2x DC Geared Motors | **24V DC** | 1x 12V DC High-Torque Shooter Motor | 24V Main Rail | Cytron MDD10A (Dual Channel) |
+| **Bot 2: Chain-Drive Midfielder** | 2x DC Geared Motors | **12V DC** | None | 12V / 24V Rail (Tuned Duty Cycle) | SmartElex 15D / Cytron MDD10A |
+| **Bot 3: 4-Wheel Goalkeeper** | 4x DC Geared Motors | **24V DC** | None | 24V Main Rail | Cytron MDD10A (2x Channels Parallel) |
+
+#### ⚡ Motor Operating Parameters & Control Limits
+
+| Specification / Parameter | 24V Drive Motors (Goalkeeper & Shooter Bot) | 12V Drive Motors (Chain-Drive Midfielder) | 12V High-Torque Shooter Motor (Shooter Bot) |
+| :--- | :--- | :--- | :--- |
+| **Nominal Voltage Rating** | 24V DC nominal | 12V DC nominal | 12V DC nominal |
+| **System Power Rail** | 24V DC Main LiPo/Li-ion Pack | 12V Supply / 24V Rail (Duty-Capped) | 24V DC Main Rail (Firmware Duty-Capped) |
+| **Motor Driver Board** | Cytron MDD10A / SmartElex 15D | SmartElex 15D / Cytron MDD10A | Cytron MDD10A (Channel 2) |
+| **PWM Switching Frequency** | **8 kHz** (Suppresses back-EMF spikes) | **8 kHz** | **8 kHz** |
+| **Cruising / Walk Mode PWM** | **43% – 55% PWM** (`baseSpeed` = 90–140 / 255) | **50% – 60% PWM** | N/A |
+| **Boost / Peak Duty Cycle** | **55% – 75% Max PWM** (`max_pwm` = 190 / 255 @ 24V) | **100% PWM** (@ 12V nominal) | **50% Max PWM** (Limits effective RMS voltage to ~12V) |
+| **ESP32 Firmware Control Pins**| `D5`/`D4` (Right), `D16`/`D17` (Left) [2-Motor] <br> `D5`/`D16`/`D18`/`D17` (Right), `D33`/`D26`/`D32`/`D25` (Left) [4-Motor] | `D5`/`D4` (Right), `D16`/`D17` (Left) | `D25` (`SHOOT_DIR`), `D26` (`SHOOT_PWM`), `D27` (`LIMIT_SW`) |
 
 ---
 
@@ -179,9 +194,9 @@ All 3D CAD assemblies are arranged in the [`cad/`](cad/) directory. A detailed d
 
 | Bot / System | Drive System | Frame Material | Mechanical / DFM Takeaway | Electronics / Firmware Lesson |
 | :--- | :--- | :--- | :--- | :--- |
-| **Shooter Hockey Bot** | 2-Motor + Shooting Mechanism | Bent Sheet Metal | V-Shape puck capture; remove castor wheels & shooter | 24V supply with 50% PWM cap for 12V shooter motor; flexible silicone wiring |
-| **Midfielder Hockey Bot** | Chain Drive | Lightweight Sheet Metal | Highest speed & agility; needs COTS sprockets & chain tensioner | Limit Boost PWM to 55-75% @ 8kHz when operating at 24V |
-| **Goalkeeper Hockey Bot** | 4-Motor Direct Drive | 2.0 mm Sheet Metal | Maximum reliability & torque; mount motors to base frame | Add hardcoded ESP-to-Xbox MAC binding; Universal Zebronics-Phone bridge supported |
+| **Shooter Hockey Bot** | 2x 24V Drive Motors + 1x 12V High-Torque Shooter Motor | Bent Sheet Metal | V-Shape puck capture; remove castor wheels & shooter | 24V main rail with 50% PWM cap for 12V shooter motor; flexible silicone wiring |
+| **Midfielder Hockey Bot** | 2x 12V Drive Motors (Chain Drive) | Lightweight Sheet Metal | Highest speed & agility; needs COTS sprockets & chain tensioner | 12V motor setup; limit Boost PWM to prevent overheating |
+| **Goalkeeper Hockey Bot** | 4x 24V Drive Motors (Direct 4WD) | 2.0 mm Sheet Metal | Maximum reliability & torque; mount motors to base frame | 4-motor 24V drive; limit Boost PWM to 55-75% @ 8kHz; hardcoded ESP-Xbox MAC binding |
 
 ---
 
