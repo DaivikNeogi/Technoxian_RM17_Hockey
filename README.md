@@ -1,10 +1,10 @@
-# 🏆 Technoxian Zonals 2026 — RoboManipal (RM17)
+# Technoxian Zonals 2026 — RoboManipal (RM17)
 
 Hardware (CAD designs, Schematics), software/code, and comprehensive DFM (Design for Manufacturing), Electronics, and Firmware documentation for **RoboManipal's** bot lineup at **Technoxian Zonals 2026**.
 
 ---
 
-## 📌 Executive Summary & Abstract
+## Executive Summary & Abstract
 
 This repository documents the mechanical design choices, manufacturing trade-offs, electronics integration, firmware control, and competition reviews of **RoboManipal (RM17)** for the **Robo Hockey** event at **Technoxian Zonals 2026**.
 
@@ -12,9 +12,9 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-## 🏒 1. Mechanical & DFM Review
+## 1. Mechanical & DFM Review
 
-### 🔑 Critical DFM Takeaways
+### Critical DFM Takeaways
 > [!IMPORTANT]
 > 1. **No Castor Wheels**: Castor wheels are unsuitable for Robo Hockey arenas due to unpredictable surface dynamics and traction loss. All wheels must be directly driven or chain-driven.
 > 2. **Minimize Welding**: Welding should be minimized for structural frames because heat distortion leads to inconsistent 90-degree angles.
@@ -23,7 +23,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-### 🤖 Bot 1: Two-Motor Shooting Mechanism Bot
+### Bot 1: Two-Motor Shooting Mechanism Bot
 
 ![Two-Motor Shooting Mechanism Bot](assets/images/image1.png)
 
@@ -33,12 +33,12 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 - **Motor Setup**: Powered by **two 24V DC geared motors** for differential drive movement and **one 12V DC high-torque motor** for the active shooting mechanism.
 
 #### 🔴 Negatives & Limitations
-- **Shooting Mechanism**: The custom shooting mechanism added mechanical complexity without practical gain. Arena surface friction, puck weight, and grip constraints rendered active shooting ineffective during gameplay.
+- **Shooting Mechanism**: Mechanically robust, though left unused as an added complication with little practical utility given the arena surface, puck weight, and grip.
 - **Stabilization**: Used passive castor wheels for stabilization, causing maneuverability issues.
 
 ---
 
-### 🏎️ Bot 2: Chain-Driven Midfielder
+### Bot 2: Chain-Driven Midfielder
 
 ![Chain-Driven Midfielder](assets/images/image2.png)
 
@@ -56,7 +56,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-### 🛡️ Bot 3: 4-Motor Goalkeeper
+### Bot 3: 4-Motor Goalkeeper
 
 ![4-Motor Goalkeeper](assets/images/image3.png)
 
@@ -70,15 +70,15 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-## ⚡ 2. Electronics, Power & Firmware Takeaways
+## 2. Electronics, Power & Firmware Takeaways
 
-### 🔌 Wiring & Harnessing (Wire Flexibility)
+### Wiring & Harnessing (Wire Flexibility)
 - **Problem**: Standard insulated copper wire was used for power routing. The stiff wires resisted bending inside tight cavities, placing mechanical stress on internal components, preventing electronics boxes from closing flush, and causing connections to work loose under competition vibration.
 - **Solution & Future Guideline**: All high-current power distribution lines **must use highly flexible silicone-insulated stranded wire** instead of stiff copper wire to ensure tight radius routing and strain-free connections.
 
 ---
 
-### ⚡ Motor Driver (MDD10A) & 24V PWM Tuning
+### Motor Driver (MDD10A) & 24V PWM Tuning
 - **Problem**: Firmware featured a remote **"Boost Mode"**, boosting motor PWM duty cycle from the normal **43% "walk mode"** to **100% duty cycle**. While functional at 12V, switching to a **24V battery supply** caused back-EMF spikes and excessive heat, blowing out 2 **MDD10A motor driver boards** (specifically destroying the onboard voltage regulator IC in the center of the board).
 - **Solution**:
   - Capped Boost Mode PWM duty cycle to **55% – 75%** max when running on 24V.
@@ -87,14 +87,14 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 
 ---
 
-### ⚙️ Comprehensive Motor Specifications & Fleet Configuration
+### Comprehensive Motor Specifications & Fleet Configuration
 
-#### 🤖 Fleet Motor Allocation
+#### Fleet Motor Allocation
 - **Bot 1 (Shooter Bot)**: **2x 24V DC Geared Motors** (Drive) + **1x 12V DC High-Torque Motor** (Shooting Mechanism).
 - **Bot 2 (Chain-Drive Midfielder)**: **2x 12V DC Geared Motors** (Chain Drive).
 - **Bot 3 (Goalkeeper Bot)**: **4x 24V DC Geared Motors** (Direct 4WD).
 
-#### 📊 Fleet Motor Specifications
+#### Fleet Motor Specifications
 
 | Robot / System | Drive Motors Config | Nominal Drive Voltage | Auxiliary Actuator Motors | Operating Power Rail | Motor Driver Board |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -102,7 +102,7 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 | **Bot 2: Chain-Drive Midfielder** | 2x DC Geared Motors | **12V DC** | None | 12V / 24V Rail (Tuned Duty Cycle) | SmartElex 15D / Cytron MDD10A |
 | **Bot 3: 4-Wheel Goalkeeper** | 4x DC Geared Motors | **24V DC** | None | 24V Main Rail | Cytron MDD10A (2x Channels Parallel) |
 
-#### ⚡ Motor Operating Parameters & Control Limits
+#### Motor Operating Parameters & Control Limits
 
 | Specification / Parameter | 24V Drive Motors (Goalkeeper & Shooter Bot) | 12V Drive Motors (Chain-Drive Midfielder) | 12V High-Torque Shooter Motor (Shooter Bot) |
 | :--- | :--- | :--- | :--- |
@@ -117,13 +117,13 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
 ---
 
 
-### 🎮 Wireless Controller (Xbox + ESP Microcontroller) Conflict
+### Wireless Controller (Xbox + ESP Microcontroller) Conflict
 - **Problem**: Each bot used an onboard **ESP controller** paired with an **Xbox Wireless Controller**. During competition setup, powering on multiple bots simultaneously caused signal cross-talk, where Xbox controllers would inadvertently pair with the wrong bot. The team had to physically distance all other bots far away whenever connecting a controller.
 - **Future Action Item**: Implement explicit MAC address binding / unique device ID pairing routines in firmware so each ESP controller strictly accepts input from its dedicated Xbox controller.
 
 ---
 
-### 📱 Universal Mobile-Bridge Control Architecture (Zebronics + Phone App + ESP32)
+### Universal Mobile-Bridge Control Architecture (Zebronics + Phone App + ESP32)
 - **Custom System Innovation**: Developed a custom controller pipeline compatible across any of the three hockey bots.
 - **Pipeline Architecture**:
   1. A wired **Zebronics USB Gamepad** is connected directly to a smartphone via a **USB-C to USB-C cable**.
@@ -131,11 +131,11 @@ The document highlights critical post-competition **DFM (Design for Manufacturin
   3. The mobile app formats and wirelessly transmits controller commands to the onboard **ESP32**, which drives the motor logic.
 - **Advantage**: Served as a versatile, plug-and-play fallback control mechanism, bypassing direct controller-to-ESP Bluetooth pairing issues across all robots.
 
-### 📐 General Electronics Schematic & 24V/12V Shooting Motor Duty Cycle Control
+### General Electronics Schematic & 24V/12V Shooting Motor Duty Cycle Control
 
 ![General Schematic for Shooting Mechanism & Chain Drive Bot](assets/images/schematic.png)
 
-#### 🔌 Circuit & Pinout Architecture
+#### Circuit & Pinout Architecture
 The schematic above outlines the general electronic setup for both the **Shooting Mechanism Bot** and the **Chain Drive Midfielder Bot**:
 - **Microcontroller**: ESP32 DevKit powered via an onboard DC-DC Buck Converter stepping main battery power (`PWR`) down to +5V (`Vin`).
   - **Drive Motor Controls**: Pins `D32` (`RIGHT_DIR`), `D33` (`RIGHT_PWM`), `GPIO17` (`LEFT_DIR`), `GPIO16` (`LEFT_PWM`) connected to an MDD10A dual-channel motor driver.
@@ -143,13 +143,13 @@ The schematic above outlines the general electronic setup for both the **Shootin
   - **Limit Switch**: Pin `D27` (`LIMIT_SW`) pulled up to 3.3V via resistor `R2` for mechanical homing / end-stop detection.
 - **Power Subsystem**: Features main battery input (`PWR`), safety fuse, master kill switch, LED power indicator, and buck converter.
 
-#### ⚠️ 24V Supply vs 12V Shooting Motor Duty Cycle Limiting
+#### 24V Supply vs 12V Shooting Motor Duty Cycle Limiting
 - **Operating Voltage Mismatch**: The main robot power rail (`PWR`) ran at **24V** to deliver high speed and torque to the drive motors. However, the DC motor chosen for the shooting mechanism was rated for **12V nominal**.
 - **PWM Duty Cycle Cap (50%)**: Connecting a 12V motor directly to a 24V rail risks coil overheating and insulation failure. To safely power the motor directly from the 24V line without an additional heavy buck regulator, the team planned to **limit the shooting motor's PWM duty cycle to 50% max** in firmware, delivering an effective 12V equivalent across the motor terminals.
 
 ---
 
-## 💻 3. Firmware Architecture & Debugging Notes
+## 3. Firmware Architecture & Debugging Notes
 
 The source code for all robots is organized under the [`firmware/`](firmware/) directory:
 
@@ -163,12 +163,12 @@ firmware/
     └── zebronics_esp32_receiver.ino                     # Universal Zebronics Phone-Relay ESP32 Receiver
 ```
 
-### 📦 Code Allocation Note
+### Code Allocation Note
 - **`2wheel_noShoot_controlNormal_pwmFixed_12V`**: This codebase was implemented on **two bots**: the Shooting Mechanism bot and the Chain Drive Midfielder bot. Because the custom shooting mechanism couldn't be wired up on time for the competition, its dedicated shooting code was abandoned, and this reliable 2-wheel differential drive firmware was loaded onto both bots.
 
 ---
 
-### ⚠️ Critical Troubleshooting Lessons for Future Generations
+### Critical Troubleshooting Lessons for Future Generations
 
 > [!WARNING]
 > **Joystick Axis Swap Gotcha (`xAxis` vs `yAxis`)**:
@@ -180,7 +180,7 @@ firmware/
 
 ---
 
-## 📐 4. CAD Models & STEP Files
+## 4. CAD Models & STEP Files
 
 All 3D CAD assemblies are arranged in the [`cad/`](cad/) directory. A detailed description and CAD software import instructions are provided in [`cad/README.md`](cad/README.md):
 
@@ -190,7 +190,7 @@ All 3D CAD assemblies are arranged in the [`cad/`](cad/) directory. A detailed d
 
 ---
 
-## 📊 Summary of Robot Fleet & Technical Evaluation
+## Summary of Robot Fleet & Technical Evaluation
 
 | Bot / System | Drive System | Frame Material | Mechanical / DFM Takeaway | Electronics / Firmware Lesson |
 | :--- | :--- | :--- | :--- | :--- |
@@ -200,7 +200,7 @@ All 3D CAD assemblies are arranged in the [`cad/`](cad/) directory. A detailed d
 
 ---
 
-## 📄 License & Organization
+## License & Organization
 
 Maintained by **RoboManipal (RM17)**.  
 Licensed under the [MIT License](LICENSE).
